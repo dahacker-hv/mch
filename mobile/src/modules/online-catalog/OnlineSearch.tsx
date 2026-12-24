@@ -53,7 +53,7 @@ export function OnlineSearch() {
           data={items}
           keyExtractor={(item) => `${item.type}:${item.id}`}
           keyboardShouldPersistTaps="handled"
-          ListEmptyComponent={result.isLoading ? null : <Text className="py-4 text-sm text-neutral-500">No online results.</Text>}
+          ListEmptyComponent={result.isLoading ? undefined : <Text className="py-4 text-sm text-neutral-500">No online results.</Text>}
           renderItem={({ item }) => (
             <View className="border-b border-neutral-200 py-3 dark:border-neutral-800">
               <Text numberOfLines={1} className="text-base font-medium text-black dark:text-white">{item.name}</Text>
