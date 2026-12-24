@@ -31,6 +31,12 @@ jobs:
           cache: pnpm
           cache-dependency-path: mobile/pnpm-lock.yaml
 
+      - name: Enable the pinned Yarn version for the native audio dependency
+        run: |
+          corepack enable
+          corepack prepare yarn@4.12.0 --activate
+          yarn --version
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
